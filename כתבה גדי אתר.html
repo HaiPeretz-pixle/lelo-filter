@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הראשון שנכנס בדלת: כך הפך הילד מהפריפריה לראש ממשלת ישראל | ללא פילטר</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Heebo & Rubik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#e53e3e',
+                            darkRed: '#c53030',
+                            navy: '#1a202c',
+                            blue: '#2b6cb0',
+                            accent: '#ebf8ff'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                        rubik: ['Rubik', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #f7fafc;
+            color: #2d3748;
+        }
+        @keyframes ticker {
+            0% { transform: translate3d(100%, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .ticker-move {
+            display: inline-block;
+            animation: ticker 30s linear infinite;
+        }
+        .ticker-move:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col" dir="rtl">
+
+    <!-- Top Bar -->
+    <div class="bg-slate-900 text-gray-300 text-xs py-1.5 px-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <a href="#" class="hover:text-white font-bold text-red-400"><i class="fas fa-circle text-xs animate-pulse ml-1"></i>שידור חי</a>
+                <span class="text-gray-600">|</span>
+                <a href="#" class="hover:text-white transition">מהדורה דיגיטלית</a>
+                <span class="text-gray-600">|</span>
+                <a href="#" class="hover:text-white transition">מבזקים</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="hidden md:inline-block"><i class="fas fa-sun text-amber-400 ml-1"></i> תל אביב 24°C</span>
+                <span id="current-date"><i class="far fa-calendar-alt ml-1"></i> טוען תאריך...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header / Logo Section -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <button class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded transition shadow-sm">
+                    <i class="fas fa-bell ml-1"></i> התראות
+                </button>
+                <div class="relative hidden sm:block">
+                    <input type="text" placeholder="חיפוש בחדשות..." class="bg-gray-100 text-sm rounded-full pl-8 pr-4 py-1.5 focus:outline-none focus:ring-2 focus:ring-red-500 w-44 md:w-60 transition text-right">
+                    <i class="fas fa-search absolute left-3 top-2.5 text-gray-400 text-xs"></i>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span class="hidden sm:inline-block text-xs bg-gray-100 text-gray-600 font-medium px-2 py-1 rounded border">חדשות ואקטואליה בגובה העיניים</span>
+                <a href="./index.html" class="flex items-center gap-2">
+                    <span class="bg-red-600 text-white font-black text-2xl px-3 py-1 rounded tracking-tight font-rubik shadow-sm">ללא פילטר</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <nav class="bg-slate-800 text-white text-sm font-medium">
+            <div class="max-w-7xl mx-auto px-4 flex items-center overflow-x-auto whitespace-nowrap scrollbar-none justify-start">
+                <a href="./index.html" class="py-2.5 px-3 hover:bg-slate-700 transition">ראשי</a>
+                <a href="./politics.html" class="py-2.5 px-3 hover:bg-slate-700 transition">פוליטיקה</a>
+                <a href="#" class="py-2.5 px-3 hover:bg-slate-700 transition">צבא וביטחון</a>
+                <a href="#" class="py-2.5 px-3 hover:bg-slate-700 transition">כלכלה</a>
+                <a href="#" class="py-2.5 px-3 hover:bg-slate-700 transition">משפט</a>
+                <a href="./world.html" class="py-2.5 px-3 hover:bg-slate-700 transition">בעולם</a>
+                <a href="#" class="py-2.5 px-3 hover:bg-slate-700 transition">ספורט</a>
+                <a href="#" class="py-2.5 px-3 hover:bg-slate-700 transition">טכנולוגיה</a>
+                <a href="./opinion_average_man.html" class="py-2.5 px-3 bg-amber-500 text-slate-900 font-bold hover:bg-amber-400 transition"><i class="fas fa-star text-xs ml-1"></i>דעות ופרשנויות</a>
+            </div>
+        </nav>
+
+        <!-- News Ticker -->
+        <div class="bg-gray-200 border-b border-gray-300 text-xs flex items-center px-4 py-1.5">
+            <span class="bg-red-600 text-white font-bold px-2 py-0.5 rounded text-[11px] ml-3 shrink-0 uppercase tracking-wide">מבזקים</span>
+            <div class="ticker-wrap flex-1 text-gray-800 font-medium">
+                <div class="ticker-move">
+                    <span class="ml-8"><strong class="text-red-600">כתבה מגזינית:</strong> הראשון שנכנס בדלת – סיפורו של ראש הממשלה גדי איזנקוט</span>
+                    <span class="ml-8"><strong class="text-red-600">10 בדצמבר 2026:</strong> ממשלת ישראל ה־38 הושבעה בכנסת</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full">
+        <!-- Breadcrumb & Category -->
+        <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+            <a href="./index.html" class="hover:underline">ראשי</a>
+            <span>></span>
+            <a href="./opinion_average_man.html" class="hover:underline text-amber-600 font-bold">דעות ופרשנויות</a>
+            <span>></span>
+            <span class="text-gray-700 truncate">הראשון שנכנס בדלת</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Article Body -->
+            <article class="lg:col-span-8 bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-200">
+                <!-- Category Badge -->
+                <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                    <i class="fas fa-book-open ml-1"></i> כתבה מגזינית - דעות ופרשנויות
+                </span>
+
+                <!-- Title -->
+                <h1 class="text-3xl md:text-5xl font-black text-slate-900 leading-tight mb-4 tracking-tight">
+                    הראשון שנכנס בדלת: כך הפך הילד מהפריפריה לראש ממשלת ישראל
+                </h1>
+
+                <!-- Subtitle -->
+                <h2 class="text-lg md:text-xl text-gray-600 font-normal leading-relaxed mb-6 border-r-4 border-amber-500 pr-3">
+                    הוא נולד בטבריה למשפחה מרוקאית, גדל בעיר הכי דרומית בישראל, איבד את בנו במלחמה הקשה בתולדות המדינה – והפך לראש הממשלה ה־15 והראשון בן עדות המזרח. זהו סיפורה של דרך שנבנתה בצניעות ובממלכתיות.
+                </h2>
+
+                <!-- Author & Date Bar -->
+                <div class="flex flex-wrap items-center justify-between border-y border-gray-200 py-3 mb-6 text-xs text-gray-600 gap-3">
+                    <div class="flex items-center gap-3">
+                        <img src="image_98315f.jpg" alt="חי חיים פרץ" class="w-10 h-10 rounded-full object-cover shadow border" style="object-position: center 20%;">
+                        <div>
+                            <div class="font-bold text-slate-900 text-sm">מאת: חי חיים פרץ</div>
+                            <div>פורסם לאחרונה | דעות ופרשנויות - מערכת ללא פילטר</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="window.print()" class="p-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg border transition" title="הדפס כתבה">
+                            <i class="fas fa-print"></i> הדפסה
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Social Share Bar -->
+                <div class="flex flex-wrap items-center gap-2 mb-6 pb-2 border-b border-gray-100">
+                    <span class="text-xs font-bold text-gray-500 ml-2">שתף כתבה:</span>
+                    <button onclick="shareLink('facebook')" class="bg-blue-600 text-white px-3 py-1.5 rounded text-xs font-semibold hover:opacity-90 transition flex items-center gap-1.5">
+                        <i class="fab fa-facebook-f"></i> פייסבוק
+                    </button>
+                    <button onclick="shareLink('twitter')" class="bg-sky-500 text-white px-3 py-1.5 rounded text-xs font-semibold hover:opacity-90 transition flex items-center gap-1.5">
+                        <i class="fab fa-x-twitter"></i> טוויטר / X
+                    </button>
+                    <button onclick="shareLink('whatsapp')" class="bg-emerald-600 text-white px-3 py-1.5 rounded text-xs font-semibold hover:opacity-90 transition flex items-center gap-1.5">
+                        <i class="fab fa-whatsapp"></i> וואטסאפ
+                    </button>
+                    <button onclick="copyArticleLink()" class="bg-gray-700 text-white px-3 py-1.5 rounded text-xs font-semibold hover:opacity-90 transition flex items-center gap-1.5">
+                        <i class="fas fa-link"></i> העתק קישור
+                    </button>
+                </div>
+
+                <!-- Hero Image: Prime Minister Official Portrait -->
+                <figure class="mb-8 rounded-xl overflow-hidden shadow-md bg-white border border-gray-200">
+                    <div class="bg-white py-3 px-4 flex justify-center">
+                        <img src="./תמונה גדי ראש ממשלה.jpg" alt="גדי איזנקוט ראש הממשלה" class="max-h-[540px] w-auto object-contain rounded">
+                    </div>
+                    <figcaption class="bg-slate-900/95 text-gray-300 text-xs p-3 flex flex-wrap justify-between items-center gap-2 border-t border-slate-800">
+                        <span><i class="fas fa-camera ml-1"></i> דיוקן רשמי: גדי איזנקוט, ראש ממשלת ישראל</span>
+                        <span class="text-gray-400">צילום רשמי</span>
+                    </figcaption>
+                </figure>
+
+                <!-- Magazine Body -->
+                <div class="text-gray-800 space-y-6 text-lg leading-relaxed">
+                    <p class="font-semibold text-slate-900">
+                        כשגדי איזנקוט עלה לדוכן הכנסת ב־10 בדצמבר 2026 כדי להציג את ממשלת ישראל השלושים ושמונה, המדינה נשאה עיניים אל המאורע. האיש שנשם את שדה הקרב ופיקד על צה"ל כרמטכ"ל ה־21 עמד כעת מול הרגע הגדול בחייו הציבוריים. אלא שבמקום לפתוח ברטוריקה חגיגית, הוא בחר לפתוח בנופלים. יחד איתם הזכיר את שמו של בנו, רס"ר (במיל') גל מאיר איזנקוט ז"ל, שנפל בקרבות בעזה בדצמבר 2023 – קולו נשבר לרגע. זה היה הרגע שבו כל הסיפור הישראלי – השורשים, השכול והשליחות – התנקז למשפט אחד שאמר:
+                    </p>
+
+                    <!-- Pull Quote 1 -->
+                    <blockquote class="my-8 bg-amber-50 border-r-8 border-amber-500 p-6 rounded-l-xl italic shadow-inner">
+                        <i class="fas fa-quote-right text-3xl text-amber-300 block mb-2"></i>
+                        <p class="text-xl font-bold text-slate-900 leading-relaxed font-rubik">
+                            "לא נוכל למחוק את כאב המלחמה, אבל נוכל לכתוב את העתיד. בעזרת ה', נעשה ונצליח."
+                        </p>
+                        <footer class="block mt-3 text-sm font-semibold text-gray-600 not-italic">
+                            — ראש הממשלה גדי איזנקוט, מתוך נאום הצגת הממשלה ה־38 בכנסת, 10 בדצמבר 2026
+                        </footer>
+                    </blockquote>
+
+                    <!-- Section 1 -->
+                    <h3 class="text-2xl font-bold text-slate-900 border-b-2 border-amber-500 pb-2 mt-10 mb-4">
+                        הילדות: מרוקו, טבריה ורוח הים של אילת
+                    </h3>
+
+                    <p>
+                        כדי להבין את האופן שבו גדי איזנקוט מתנהל היום – הדיבור המדוד, הסלידה מרעש מיותר והשקט הפנימי – צריך לחזור אל הבית שבו גדל. הוא נולד ב־19 במאי 1960 בטבריה למאיר ואסתר, הורים שעלו ממרוקו. כשהיה בן שנה עברה משפחתו להתגורר באילת, שבאותן השנים הייתה עיר צעירה, חמה ומרוחקת בקצה הדרומי של המדינה. אביו עבד בעבודת כפיים במכרות הנחושת בתמנע כדי לפרנס את המשפחה, ובבית לא היו קשרים או תחושת "מגיע" – היו בו עבודה קשה, צניעות ואהבת הארץ כדבר פשוט ומובן מאליו.
+                    </p>
+
+                    <p>
+                        המרחק ממרכז הארץ עיצב אצלו תכונה נדירה בזירה הציבורית: סבלנות. הים האדום והמדבר שמקיפים את העיר העניקו לו נינוחות חיצונית לצד קשיחות פנימית. הוא לא היה הילד הכי קולני בכיתה, אלא זה שמקשיב, לומד ופועל בשקט. החיבור לשורשים המרוקאיים מעולם לא היה אצלו כותרת או סמל ריק; הוא היה פשוט היסוד שממנו צמח. זמן קצר לאחר השבעתו קיבלה ההיסטוריה המשפחתית הזו רגע בין־לאומי מרגש, כשמלך מרוקו, מוחמד השישי, שלח לו איגרת אישית נדירה.
+                    </p>
+
+                    <!-- Pull Quote 2 -->
+                    <blockquote class="my-8 bg-amber-50 border-r-8 border-amber-500 p-6 rounded-l-xl italic shadow-inner">
+                        <i class="fas fa-quote-right text-3xl text-amber-300 block mb-2"></i>
+                        <p class="text-xl font-bold text-slate-900 leading-relaxed font-rubik">
+                            "להגעתך לתפקיד זה יש משמעות מיוחדת עבור מרוקו. בפעם הראשונה, דמות ממשפחה יהודית־מרוקאית, ממשיכת המסורת הספרדית, עומדת בראש ממשלת ישראל. מעל הכול, זוהי הכרה בדרך שבנית באמצעות עבודה קשה, מצוינות ומתוך תחושת שליחות."
+                        </p>
+                        <footer class="block mt-3 text-sm font-semibold text-gray-600 not-italic">
+                            — מלך מרוקו מוחמד השישי, באיגרת אישית לראש הממשלה גדי איזנקוט, דצמבר 2026
+                        </footer>
+                    </blockquote>
+
+                    <p>
+                        איזנקוט, שממעט לחשוף רגשות בפומבי, השיב בהתרגשות גלויה: "יש מקום חם בלב למוצא משפחתי ולשורשיי. נעלה על נס את העבר המשותף, למען עתיד משותף."
+                    </p>
+
+                    <!-- Section 2 -->
+                    <h3 class="text-2xl font-bold text-slate-900 border-b-2 border-amber-500 pb-2 mt-10 mb-4">
+                        תקופת הצבא: האדם שמאחורי המדים והמחברת הקטנה
+                    </h3>
+
+                    <p>
+                        בשנת 1978 התגייס לצה"ל והגיע לגדוד 51 של חטיבת גולני. במשך ארבעים ואחת שנים במדים הוא טיפס בכל שלב בסולם הפיקוד – ממפקד פלוגה, דרך מח"ט גולני, מזכיר צבאי לראש הממשלה, אלוף פיקוד צפון, סגן הרמטכ"ל, ועד לכהונתו כרמטכ"ל ה־21 של צה"ל בשנים <span dir="ltr">2015–2019</span>. בכל התחנות האלה נותר נאמן לאותו סגנון פיקודי שקט וישר דרך.
+                    </p>
+
+                    <!-- Image 2: IDF Enlistment Photo -->
+                    <figure class="my-8 max-w-md mx-auto rounded-xl overflow-hidden shadow-md bg-slate-900 border border-gray-200">
+                        <div class="bg-neutral-900 flex justify-center">
+                            <img src="./תמונה גדי גיוס.jpg" alt="תמונת הגיוס של גדי איזנקוט משנת 1978" class="w-full h-auto max-h-[420px] object-contain">
+                        </div>
+                        <figcaption class="bg-slate-900/95 text-gray-300 text-xs p-3 flex flex-wrap justify-between items-center gap-2 border-t border-slate-800">
+                            <span><i class="fas fa-camera ml-1"></i> תמונת הגיוס של גדי איזנקוט לצה"ל, 1978</span>
+                            <span class="text-gray-400">ארכיון</span>
+                        </figcaption>
+                    </figure>
+
+                    <p>
+                        אחד הסיפורים שמספרים עליו פקודיו לשעבר ממחיש יותר מכול את אישיותו. בישיבות מבצעיות מתוחות, כשקצינים בכירים היו מתווכחים בלהט ומנסים להשמיע את דעתם ראשונים, איזנקוט היה יושב בקצה של השולחן, שותק ורושם לעצמו נקודות במחברת קטנה. הוא היה מקפיד לתת דווקא לקצינים הזוטרים בחדר לדבר לפני המפקדים הוותיקים, כדי שלא יחששו להביע עמדה שונה. רק אחרי שכולם סיימו, הוא היה מרים את המבט, מסכם בשלושה משפטים מדויקים ומקבל החלטה. בלי צעקות, בלי אגו, ועם אחריות מלאה על התוצאה.
+                    </p>
+
+                    <!-- Image 3: Chief of Staff Official Portrait -->
+                    <figure class="my-8 rounded-xl overflow-hidden shadow-md bg-white border border-gray-200">
+                        <div class="bg-white py-3 px-4 flex justify-center">
+                            <img src="./תמונה גדי רמטכל.jpg" alt="גדי איזנקוט כרמטכ״ל ה־21 של צה״ל" class="max-h-[520px] w-auto object-contain rounded">
+                        </div>
+                        <figcaption class="bg-slate-900/95 text-gray-300 text-xs p-3 flex flex-wrap justify-between items-center gap-2 border-t border-slate-800">
+                            <span><i class="fas fa-camera ml-1"></i> גדי איזנקוט בכהונתו כרמטכ"ל ה־21 של צה"ל (<span dir="ltr">2015–2019</span>)</span>
+                            <span class="text-gray-400">דובר צה"ל</span>
+                        </figcaption>
+                    </figure>
+
+                    <p>
+                        אלא שהמבחן האנושי הקשה ביותר שלו הגיע דווקא כמה שנים אחרי שפשט את המדים. אחרי ה־7 באוקטובר 2023 נכנס לקבינט המלחמה, ובדצמבר של אותה שנה קיבל את הבשורה הנוראה מכול: בנו גל נפל בקרב ברצועת עזה. במהלך ימי השבעה בביתו שבהרצליה פקדו את הבית אלפי ישראלים מכל קצוות החברה – דתיים וחילונים, אנשי פריפריה ומרכז. מי שנכחו במקום סיפרו שגם ברגעי השבר העמוקים ביותר, איזנקוט היה זה שחיזק את המנחמים. מיד בתום השבעה חזר לפעילות מלאה, מתוך תחושת חובה מוסרית כלפי הלוחמים שעדיין נמצאים בשטח וכלפי המשפחות שממתינות בבית.
+                    </p>
+
+                    <!-- Image 4: With his son Gal -->
+                    <figure class="my-8 rounded-xl overflow-hidden shadow-md bg-slate-900 border border-gray-200">
+                        <img src="./תמונה גדי ובנו.jpg" alt="גדי איזנקוט ובנו רס״ר (במיל׳) גל מאיר איזנקוט ז״ל" class="w-full h-auto max-h-[500px] object-cover object-top">
+                        <figcaption class="bg-slate-900/95 text-gray-300 text-xs p-3 flex flex-wrap justify-between items-center gap-2 border-t border-slate-800">
+                            <span><i class="fas fa-camera ml-1"></i> גדי איזנקוט לצד בנו, רס"ר (במיל') גל מאיר איזנקוט ז"ל</span>
+                            <span class="text-gray-400">ארכיון</span>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Section 3 -->
+                    <h3 class="text-2xl font-bold text-slate-900 border-b-2 border-amber-500 pb-2 mt-10 mb-4">
+                        תקופתו ב"ישר!" והדרך אל ההנהגה
+                    </h3>
+
+                    <p>
+                        המעבר של איזנקוט אל הזירה הציבורית לא הפך אותו לאדם אחר. גם כשהקים בספטמבר את תנועת "ישר! עם איזנקוט", הוא סירב לאמץ את כללי המשחק הרועשים של הפוליטיקה הישראלית. הוא לא מיהר לתקוף יריבים באופן אישי ולא חיפש כותרות קצרות. רבים סברו שהסגנון המאופק והענייני שלו לא יחזיק מעמד במציאות סוערת, אך בפועל קרה ההפך: ציבור רחב, שהיה עייף משנים של מתח וקיטוב, מצא בשקט שלו עוגן של יציבות ואמינות.
+                    </p>
+
+                    <!-- Image 5: Election Campaign -->
+                    <figure class="my-8 rounded-xl overflow-hidden shadow-md bg-slate-900 border border-gray-200">
+                        <div class="bg-slate-900 flex justify-center">
+                            <img src="./תמונה גדי מסע בחירות.jpg" alt="גדי איזנקוט במסע הבחירות של תנועת ישר!" class="w-full max-w-xl h-auto max-h-[520px] object-cover object-top">
+                        </div>
+                        <figcaption class="bg-slate-900/95 text-gray-300 text-xs p-3 flex flex-wrap justify-between items-center gap-2 border-t border-slate-800">
+                            <span><i class="fas fa-camera ml-1"></i> גדי איזנקוט פוגש אזרחים במסע הבחירות של "ישר! עם איזנקוט"</span>
+                            <span class="text-gray-400">ארכיון</span>
+                        </figcaption>
+                    </figure>
+
+                    <p>
+                        לאורך המסע הזה הוא הקפיד להיפגש עם קהילות מגוונות ברחבי הארץ ולהקשיב לכאבים האמיתיים של האזרחים – מביטחון אישי ויוקר המחיה ועד לתחושת השוויון והשייכות. בבחירות לכנסת ה־26 באוקטובר 2026 זכתה תנועתו ל־21 מנדטים, ובתום 44 ימים בלבד השביע את הממשלה ה־38. במליאת הכנסת הוא תמצת את תפיסת עולמו הציבורית במשפט אחד קצר וחד:
+                    </p>
+
+                    <!-- Pull Quote 3 -->
+                    <blockquote class="my-8 bg-amber-50 border-r-8 border-amber-500 p-6 rounded-l-xl italic shadow-inner">
+                        <i class="fas fa-quote-right text-3xl text-amber-300 block mb-2"></i>
+                        <p class="text-2xl font-bold text-slate-900 leading-relaxed font-rubik">
+                            "נהיה נאמנים לממלכה, לא למלך."
+                        </p>
+                        <footer class="block mt-3 text-sm font-semibold text-gray-600 not-italic">
+                            — ראש הממשלה גדי איזנקוט, מתוך נאום הצגת הממשלה ה־38 בכנסת, 10 בדצמבר 2026
+                        </footer>
+                    </blockquote>
+
+                    <!-- Section 4 -->
+                    <h3 class="text-2xl font-bold text-slate-900 border-b-2 border-amber-500 pb-2 mt-10 mb-4">
+                        הבטחה שמבקשת לרפא
+                    </h3>
+
+                    <p>
+                        עכשיו, כשהוא יושב בלשכת ראש הממשלה בירושלים, המשימה שלפניו כבדה מתמיד. ישראל של סוף 2026 היא מדינה שעדיין נושאת את צלקות המלחמה ואת הצורך העמוק באיחוי ובבנייה מחדש.
+                    </p>
+
+                    <p>
+                        העובדה שגדי איזנקוט הוא ראש הממשלה המזרחי הראשון בתולדות ישראל והראשון שגדל בדרום הארץ אינה רק שורה בספרי ההיסטוריה; עבור משפחות רבות היא רגע של גאווה שקטה והוכחה שהדלת פתוחה באמת לכל ילד וילדה, מכל עיר ומכל רקע. איזנקוט עצמו אינו מפזר הבטחות לניסים. ההבטחה שלו צנועה ועמוקה יותר: לעבוד קשה, להקשיב לפני שמחליטים ולזכור תמיד את הילד מאילת שגדל בבית פשוט והגיע אל הפסגה בלי לשכוח מאיפה בא.
+                    </p>
+                </div>
+
+                <!-- Tags -->
+                <div class="mt-8 pt-4 border-t border-gray-200">
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs text-gray-500 font-bold self-center ml-2">תגיות:</span>
+                        <a href="#" class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs px-2.5 py-1 rounded-full border transition">גדי איזנקוט</a>
+                        <a href="#" class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs px-2.5 py-1 rounded-full border transition">כתבה מגזינית</a>
+                        <a href="#" class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs px-2.5 py-1 rounded-full border transition">דעות ופרשנויות</a>
+                        <a href="#" class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs px-2.5 py-1 rounded-full border transition">ישר!</a>
+                        <a href="#" class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs px-2.5 py-1 rounded-full border transition">הממשלה ה־38</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Sidebar -->
+            <aside class="lg:col-span-4 space-y-6">
+                <!-- Timeline Card -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+                    <h3 class="font-bold text-slate-900 text-base mb-4 pb-2 border-b-2 border-amber-500 flex items-center gap-2">
+                        <i class="fas fa-history text-amber-500"></i> תחנות מרכזיות בדרך
+                    </h3>
+                    <ol class="space-y-4 text-sm border-r-2 border-amber-200 pr-4">
+                        <li class="relative">
+                            <span class="absolute -right-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                            <span class="font-bold text-slate-900 block">19 במאי 1960</span>
+                            <span class="text-gray-600 text-xs">נולד בטבריה למאיר ואסתר, ובגיל שנה עברה המשפחה לאילת</span>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -right-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                            <span class="font-bold text-slate-900 block">1978</span>
+                            <span class="text-gray-600 text-xs">התגייס לצה"ל והגיע לגדוד 51 של חטיבת גולני</span>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -right-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                            <span class="font-bold text-slate-900 block" dir="ltr">2015–2019</span>
+                            <span class="text-gray-600 text-xs">כהונה כרמטכ"ל ה־21 של צה"ל</span>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -right-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                            <span class="font-bold text-slate-900 block">דצמבר 2023</span>
+                            <span class="text-gray-600 text-xs">נפילת בנו, רס"ר (במיל') גל מאיר איזנקוט ז"ל, בקרבות בעזה</span>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -right-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                            <span class="font-bold text-slate-900 block">אוקטובר 2026</span>
+                            <span class="text-gray-600 text-xs">21 מנדטים לתנועת "ישר! עם איזנקוט" בבחירות לכנסת ה־26</span>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -right-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-red-600"></span>
+                            <span class="font-bold text-slate-900 block">10 בדצמבר 2026</span>
+                            <span class="text-gray-600 text-xs">השבעת הממשלה ה־38 בכנסת</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Most Read Widget -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+                    <h3 class="font-bold text-slate-900 text-base mb-4 pb-2 border-b-2 border-red-600 flex items-center justify-between">
+                        <span><i class="fas fa-fire text-red-600 ml-1"></i> הכתבות הנקראות ביותר</span>
+                        <span class="text-xs font-normal text-gray-500">היום</span>
+                    </h3>
+                    <div class="space-y-4">
+                        <a href="./brazil_serbia.html" class="flex gap-3 group border-b border-gray-100 pb-3">
+                            <span class="text-2xl font-black text-gray-300 group-hover:text-red-600 transition">1</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-800 group-hover:text-red-600 transition leading-snug">בבית הקרב צמוד, אך בחוץ סערה: מהפך בברזיל והיסטוריה בסרביה</h4>
+                                <span class="text-xs text-gray-400">לפני 3 שעות</span>
+                            </div>
+                        </a>
+                        <a href="./news_article_page.html" class="flex gap-3 group">
+                            <span class="text-2xl font-black text-gray-300 group-hover:text-red-600 transition">2</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-800 group-hover:text-red-600 transition leading-snug">אף גוש לא מגרד 61: הסיוט של חוסר היציבות הפוליטית חוזר</h4>
+                                <span class="text-xs text-gray-400">לפני שעה</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- More in Opinion Widget -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+                    <h3 class="font-bold text-slate-900 text-base mb-3 pb-2 border-b-2 border-amber-400 flex items-center gap-1">
+                        <i class="fas fa-star text-amber-400"></i> עוד בדעות ופרשנויות
+                    </h3>
+                    <a href="./opinion_average_man.html" class="block group">
+                        <p class="text-sm font-bold text-gray-800 group-hover:text-red-600 transition leading-snug mb-3">
+                            "תמונת האדם הממוצע": איך שורדים בעולם שבו כולם חייבים להיות מיוחדים?
+                        </p>
+                        <div class="flex items-center gap-2 pt-2 border-t border-gray-100">
+                            <img src="image_98315f.jpg" alt="חי חיים פרץ" class="w-7 h-7 rounded-full object-cover shadow border" style="object-position: center 20%;">
+                            <span class="text-xs font-bold text-slate-900">מאת: חי חיים פרץ ←</span>
+                        </div>
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').innerHTML = `<i class="far fa-calendar-alt ml-1"></i> ${now.toLocaleDateString('he-IL', options)}`;
+        });
+
+        function shareLink(platform) {
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent("הראשון שנכנס בדלת: כך הפך הילד מהפריפריה לראש ממשלת ישראל");
+            if (platform === 'facebook') window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`);
+            if (platform === 'twitter') window.open(`https://twitter.com/intent/tweet?text=${title}&url=${url}`);
+            if (platform === 'whatsapp') window.open(`https://api.whatsapp.com/send?text=${title} ${url}`);
+        }
+
+        function copyArticleLink() {
+            const url = window.location.href;
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(url).then(() => {
+                    alert('הקישור הועתק בהצלחה ללוח!');
+                }).catch(() => fallbackCopy(url));
+            } else {
+                fallbackCopy(url);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const dummy = document.createElement('input');
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+            alert('הקישור הועתק בהצלחה ללוח!');
+        }
+    </script>
+</body>
+</html>
