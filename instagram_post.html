@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>פוסט אינסטגרם | הראשון שנכנס בדלת – ללא פילטר</title>
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Heebo & Rubik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                        rubik: ['Rubik', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --page-bg: #f1f5f9;
+            --ig-bg: #ffffff;
+            --ig-text: #0f172a;
+            --ig-muted: #64748b;
+            --ig-border: #e2e8f0;
+            --ig-subtle: #f8fafc;
+            --ig-dot-inactive: #cbd5e1;
+        }
+
+        [data-theme="dark"] {
+            --page-bg: #020617;
+            --ig-bg: #000000;
+            --ig-text: #f8fafc;
+            --ig-muted: #94a3b8;
+            --ig-border: #262626;
+            --ig-subtle: #121212;
+            --ig-dot-inactive: #52525b;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ig-text);
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .ig-card {
+            background-color: var(--ig-bg);
+            border: 1px solid var(--ig-border);
+            color: var(--ig-text);
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+
+        .ig-border { border-color: var(--ig-border); }
+        .ig-muted { color: var(--ig-muted); }
+        .ig-subtle { background-color: var(--ig-subtle); }
+
+        /* Instagram ring gradient for brand avatar */
+        .ig-story-ring {
+            background: linear-gradient(45deg, #f59e0b 0%, #ef4444 45%, #dc2626 70%, #991b1b 100%);
+            padding: 2px;
+        }
+
+        /* Carousel Track */
+        #carousel-track {
+            display: flex;
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+            touch-action: pan-y;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            width: 100%;
+            flex-shrink: 0;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* Heart burst on double tap */
+        @keyframes heartBurst {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            25% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.95; }
+            55% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.95; }
+            100% { transform: translate(-50%, -50%) scale(1.3); opacity: 0; }
+        }
+
+        .heart-burst-anim {
+            animation: heartBurst 0.85s ease forwards;
+        }
+
+        /* Hide scrollbars cleanly */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Clean crop for PM portrait (removes outer white margins & bottom label) */
+        .pm-cover-img {
+            width: 142%;
+            max-width: none;
+            height: auto;
+            position: absolute;
+            left: 50%;
+            top: -3%;
+            transform: translateX(-50%);
+        }
+
+        /* Clean crop for Chief of Staff portrait (removes thin white border) */
+        .ramatkal-crop {
+            transform: scale(1.13);
+            transform-origin: center 22%;
+        }
+
+        /* Screenshot / clean mode */
+        body.clean-mode .site-chrome {
+            display: none !important;
+        }
+        body.clean-mode .clean-exit-btn {
+            display: inline-flex !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col" dir="rtl" data-theme="light">
+
+    <!-- Exit clean screenshot mode button (hidden by default) -->
+    <button id="exit-clean-btn" onclick="toggleCleanMode()" class="clean-exit-btn hidden fixed top-3 left-3 z-50 bg-slate-900/85 text-white text-xs font-semibold px-3 py-1.5 rounded-full backdrop-blur shadow-lg items-center gap-1.5 hover:bg-slate-800 transition">
+        <i class="fas fa-compress"></i> יציאה ממצב צילום
+    </button>
+
+    <!-- Minimal Site Header matching "ללא פילטר" -->
+    <header class="site-chrome bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <a href="./index.html" class="bg-red-600 hover:bg-red-700 text-white font-black text-lg px-2.5 py-0.5 rounded font-rubik transition shadow-sm">
+                    ללא פילטר
+                </a>
+                <span class="text-xs text-slate-300 hidden sm:inline">תצוגה מקדימה · פוסט קרוסלה לאינסטגרם</span>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs">
+                <button onclick="toggleTheme()" id="theme-toggle-btn" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5">
+                    <i class="fas fa-moon text-amber-400"></i> <span>מצב כהה</span>
+                </button>
+                <button onclick="toggleCleanMode()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5" title="הסתר סרגל עליון לצילום מסך נקי">
+                    <i class="fas fa-camera"></i> <span class="hidden sm:inline">מצב צילום</span>
+                </button>
+                <a href="./gadi_eisenkot.html" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5">
+                    <span>לכתבה המלאה</span> <i class="fas fa-arrow-left text-[10px]"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Center Stage -->
+    <main class="flex-1 w-full flex flex-col items-center justify-start px-3 sm:px-4 py-6 sm:py-8">
+
+        <!-- Authentic Instagram Post Card -->
+        <article class="ig-card w-full max-w-[468px] rounded-xl sm:rounded-2xl shadow-xl overflow-hidden">
+
+            <!-- 1. Instagram Post Header -->
+            <div class="flex items-center justify-between px-3.5 py-2.5 border-b ig-border">
+                <div class="flex items-center gap-2.5">
+                    <div class="ig-story-ring w-10 h-10 rounded-full shrink-0">
+                        <div class="w-full h-full rounded-full overflow-hidden bg-slate-900 flex items-center justify-center relative border-2 border-white">
+                            <img src="logo.png" alt="ללא פילטר" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden w-full h-full bg-red-600 text-white font-black text-[11px] font-rubik items-center justify-center leading-none text-center">
+                                ל״פ
+                            </div>
+                        </div>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-bold text-sm font-sans" dir="ltr">lelo.filter</span>
+                            <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-sky-500 text-white text-[8px]" title="עמוד מאומת (דמה)">
+                                <i class="fas fa-check"></i>
+                            </span>
+                            <span class="ig-muted text-xs">•</span>
+                            <button id="follow-btn" onclick="toggleFollow()" class="text-xs font-bold text-sky-500 hover:text-sky-600 transition">
+                                מעקב
+                            </button>
+                        </div>
+                        <div class="text-[11px] ig-muted">ירושלים · מדור דעות ופרשנויות</div>
+                    </div>
+                </div>
+
+                <button onclick="showToast('תפריט הפוסט (תצוגת דמה)')" class="p-2 ig-muted hover:opacity-75 transition" aria-label="אפשרויות נוספות">
+                    <i class="fas fa-ellipsis-h"></i>
+                </button>
+            </div>
+
+            <!-- 2. Carousel Viewport (4:5 authentic IG portrait ratio) -->
+            <div id="carousel-viewport" class="relative w-full aspect-[4/5] bg-slate-950 overflow-hidden cursor-grab active:cursor-grabbing" dir="ltr">
+
+                <!-- Counter Pill (top-right like Instagram) -->
+                <div id="slide-counter" class="absolute top-3 right-3 z-20 bg-slate-950/75 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm tracking-wide pointer-events-none">
+                    1/7
+                </div>
+
+                <!-- Double-Tap Heart Burst -->
+                <div id="heart-burst" class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 opacity-0 text-white drop-shadow-2xl">
+                    <i class="fas fa-heart text-8xl"></i>
+                </div>
+
+                <!-- Prev / Next Arrow Buttons (Instagram desktop style) -->
+                <button id="btn-prev" onclick="prevSlide()" aria-label="שקופית קודמת" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-slate-900 shadow-md flex items-center justify-center transition active:scale-90">
+                    <i class="fas fa-chevron-left text-xs"></i>
+                </button>
+                <button id="btn-next" onclick="nextSlide()" aria-label="שקופית הבאה" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-slate-900 shadow-md flex items-center justify-center transition active:scale-90">
+                    <i class="fas fa-chevron-right text-xs"></i>
+                </button>
+
+                <!-- Slides Track (explicitly LTR so translateX(-i * 100%) behaves identically across browsers) -->
+                <div id="carousel-track" class="h-full w-full">
+
+                    <!-- SLIDE 1: Magazine Cover (Hero) -->
+                    <div class="carousel-slide h-full relative bg-slate-950 overflow-hidden" dir="rtl">
+                        <img src="./תמונה גדי ראש ממשלה.jpg" alt="גדי איזנקוט ראש הממשלה" class="pm-cover-img pointer-events-none" draggable="false">
+                        <!-- Dramatic Editorial Gradient matching ללא פילטר identity -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-950/35"></div>
+                        <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-slate-950/75 to-transparent"></div>
+
+                        <!-- Top-left Brand Tag inside Slide -->
+                        <div class="absolute top-3 left-3 flex items-center gap-2 z-10">
+                            <span class="bg-red-600 text-white font-black text-sm px-2.5 py-0.5 rounded font-rubik shadow">ללא פילטר</span>
+                        </div>
+
+                        <!-- Bottom Headline Block -->
+                        <div class="absolute inset-x-0 bottom-0 p-6 sm:p-7 text-white space-y-2.5 z-10">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-amber-500 text-slate-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                                    כתבה מגזינית
+                                </span>
+                                <span class="text-[11px] text-slate-300 font-medium">מאת חי חיים פרץ</span>
+                            </div>
+                            <h1 class="font-rubik font-black text-4xl sm:text-[42px] leading-[1.06] tracking-tight drop-shadow">
+                                הראשון<br>שנכנס בדלת
+                            </h1>
+                            <div class="w-12 h-1 bg-amber-400 rounded-full"></div>
+                            <p class="text-sm sm:text-[15px] text-slate-200 font-medium leading-snug max-w-[92%]">
+                                כך הפך הילד מהפריפריה לראש ממשלת ישראל ה־15 והראשון בן עדות המזרח.
+                            </p>
+                            <div class="pt-1 flex items-center gap-1.5 text-[11px] text-amber-300 font-bold">
+                                <span>החליקו לדפדוף בסיפור</span>
+                                <i class="fas fa-arrow-right text-[10px]"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 2: Then & Now (1978 Enlistment + Chief of Staff) -->
+                    <div class="carousel-slide h-full relative bg-slate-900 text-white flex flex-col justify-between p-5 overflow-hidden" dir="rtl">
+                        <!-- subtle accent line -->
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-l from-amber-400 via-red-600 to-slate-900"></div>
+
+                        <!-- Top header -->
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="text-[11px] font-bold text-amber-400 tracking-wide">02 · אז והיום</span>
+                            <span class="bg-red-600 text-white font-black text-[11px] px-2 py-0.5 rounded font-rubik">ללא פילטר</span>
+                        </div>
+
+                        <!-- Dual Framed Photos -->
+                        <div class="grid grid-cols-2 gap-3 my-3 flex-1 min-h-0">
+                            <div class="relative rounded-xl overflow-hidden border border-slate-700 bg-neutral-900 shadow-lg flex flex-col">
+                                <img src="./תמונה גדי גיוס.jpg" alt="תמונת הגיוס של גדי איזנקוט 1978" class="w-full h-full object-cover object-top grayscale contrast-110 pointer-events-none" draggable="false">
+                                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-2.5 text-right">
+                                    <span class="text-[11px] font-extrabold text-amber-300 block font-rubik">1978</span>
+                                    <span class="text-[10px] text-slate-200 leading-tight block">גדוד 51, חטיבת גולני</span>
+                                </div>
+                            </div>
+                            <div class="relative rounded-xl overflow-hidden border border-slate-700 bg-slate-800 shadow-lg flex flex-col">
+                                <img src="./תמונה גדי רמטכל.jpg" alt="גדי איזנקוט כרמטכ״ל ה־21" class="w-full h-full object-cover object-top ramatkal-crop pointer-events-none" draggable="false">
+                                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-2.5 text-right">
+                                    <span class="text-[11px] font-extrabold text-amber-300 block font-rubik" dir="ltr">2015–2019</span>
+                                    <span class="text-[10px] text-slate-200 leading-tight block">הרמטכ"ל ה־21 של צה"ל</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Quote/Story Box -->
+                        <div class="bg-slate-800/90 border-r-4 border-amber-400 rounded-l-xl p-4 space-y-1.5">
+                            <h2 class="font-rubik font-black text-base text-white">האיש שמאחורי המחברת הקטנה</h2>
+                            <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+                                בישיבות מבצעיות מתוחות היה יושב בקצה השולחן, שותק ונותן דווקא לקצינים הזוטרים לדבר ראשונים. בלי צעקות, בלי אגו, ועם אחריות מלאה על התוצאה.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 3: Key Numbers Infographic (inspired by PDF stat slide) -->
+                    <div class="carousel-slide h-full relative bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white p-6 flex flex-col justify-between overflow-hidden" dir="rtl">
+                        <!-- decorative background typography -->
+                        <span class="pointer-events-none select-none absolute -bottom-10 -left-6 font-rubik font-black text-[180px] leading-none text-white/[0.03]">15</span>
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold text-amber-400 tracking-wide">03 · הדרך במספרים</span>
+                            <span class="bg-red-600 text-white font-black text-[11px] px-2 py-0.5 rounded font-rubik">ללא פילטר</span>
+                        </div>
+
+                        <div class="space-y-4 my-auto">
+                            <h2 class="font-rubik font-black text-2xl sm:text-[26px] leading-tight">
+                                מסלול של צניעות,<br>
+                                <span class="text-amber-400">דרך וממלכתיות</span>
+                            </h2>
+
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 backdrop-blur-sm">
+                                    <div class="font-rubik font-black text-3xl text-amber-400 leading-none mb-1.5">1960</div>
+                                    <div class="text-xs text-slate-200 font-semibold leading-snug">נולד בטבריה למאיר ואסתר, וגדל באילת</div>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 backdrop-blur-sm">
+                                    <div class="font-rubik font-black text-3xl text-red-400 leading-none mb-1.5">41</div>
+                                    <div class="text-xs text-slate-200 font-semibold leading-snug">שנים במדים, מגולני עד ראש המטה הכללי</div>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 backdrop-blur-sm">
+                                    <div class="font-rubik font-black text-3xl text-white leading-none mb-1.5">21</div>
+                                    <div class="text-xs text-slate-200 font-semibold leading-snug">מנדטים לתנועת "ישר!" באוקטובר 2026</div>
+                                </div>
+                                <div class="bg-amber-500/15 border border-amber-400/40 rounded-xl p-3.5 backdrop-blur-sm">
+                                    <div class="font-rubik font-black text-3xl text-amber-300 leading-none mb-1.5">15</div>
+                                    <div class="text-xs text-amber-100 font-semibold leading-snug">ראש הממשלה ה־15 והראשון בן עדות המזרח</div>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-3 flex items-center justify-between text-xs">
+                                <span class="text-slate-300">מהבחירות עד השבעת הממשלה ה־38</span>
+                                <span class="font-rubik font-black text-amber-400 text-sm">44 ימים</span>
+                            </div>
+                        </div>
+
+                        <div class="text-[11px] text-slate-400 border-t border-white/10 pt-3 flex items-center justify-between">
+                            <span>איגרת מיוחדת התקבלה גם ממלך מרוקו, מוחמד השישי</span>
+                            <i class="fas fa-arrow-right text-amber-400 text-[10px]"></i>
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 4: With his son Gal z"l (Human Test & Loss) -->
+                    <div class="carousel-slide h-full relative bg-slate-950 overflow-hidden" dir="rtl">
+                        <img src="./תמונה גדי ובנו.jpg" alt="גדי איזנקוט לצד בנו רס״ר (במיל׳) גל מאיר איזנקוט ז״ל" class="w-full h-full object-cover object-[50%_20%] pointer-events-none" draggable="false">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
+                        <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-slate-950/70 to-transparent"></div>
+
+                        <div class="absolute top-3 left-3 z-10 flex items-center gap-2">
+                            <span class="bg-slate-900/80 border border-white/15 text-slate-200 text-[10px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur-sm">
+                                04 · השכול והשליחות
+                            </span>
+                        </div>
+
+                        <div class="absolute inset-x-0 bottom-0 p-6 text-white space-y-2.5 z-10">
+                            <i class="fas fa-quote-right text-2xl text-amber-400/90"></i>
+                            <p class="font-rubik font-bold text-xl sm:text-2xl leading-snug">
+                                "לא נוכל למחוק את כאב המלחמה, אבל נוכל לכתוב את העתיד. בעזרת ה', נעשה ונצליח."
+                            </p>
+                            <div class="pt-1 border-t border-white/15 space-y-0.5">
+                                <div class="text-xs font-bold text-amber-300">רס"ר (במיל') גל מאיר איזנקוט ז"ל</div>
+                                <p class="text-[11px] text-slate-300 leading-snug">
+                                    נפל בקרב בעזה בדצמבר 2023. גם ברגעי השבר העמוקים בשבעה, אביו היה זה שחיזק את המנחמים.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 5: Election Campaign + "Kingdom, not King" quote -->
+                    <div class="carousel-slide h-full relative bg-slate-950 overflow-hidden" dir="rtl">
+                        <img src="./תמונה גדי מסע בחירות.jpg" alt="גדי איזנקוט במסע הבחירות של ישר!" class="w-full h-full object-cover object-[45%_18%] pointer-events-none" draggable="false">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-950/25"></div>
+
+                        <div class="absolute top-3 left-3 z-10">
+                            <span class="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">
+                                05 · הדרך להנהגה
+                            </span>
+                        </div>
+
+                        <div class="absolute inset-x-0 bottom-0 p-6 text-white space-y-3 z-10">
+                            <span class="inline-block text-[11px] font-bold text-slate-300 border-r-2 border-red-500 pr-2">
+                                נאום הצגת הממשלה ה־38 · 10 בדצמבר 2026
+                            </span>
+                            <blockquote class="font-rubik font-black text-3xl sm:text-[34px] leading-tight">
+                                "נהיה נאמנים<br>
+                                <span class="text-amber-400">לממלכה,</span> לא למלך."
+                            </blockquote>
+                            <p class="text-xs sm:text-[13px] text-slate-200 leading-relaxed">
+                                כשציבור עייף משנים של מתח וקיטוב פגש את הסגנון השקט והענייני של תנועת "ישר!" — השקט הפך לעוגן של יציבות ואמינות.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 6: Real Swearing-in Video (video_1.mp4) -->
+                    <div class="carousel-slide h-full bg-black text-white flex flex-col justify-between overflow-hidden" dir="rtl">
+                        <!-- Top editorial bar ABOVE video so burned-in subtitles and native controls remain 100% clear -->
+                        <div class="bg-slate-950 px-4 pt-3.5 pb-2.5 border-b border-slate-800 shrink-0 pl-16">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="inline-flex items-center gap-1 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> וידאו · הכנסת
+                                </span>
+                                <span class="text-[11px] text-slate-400">10 בדצמבר 2026</span>
+                            </div>
+                            <h3 class="font-rubik font-bold text-sm text-white leading-snug">
+                                רגע ההשבעה: "בן מאיר ז"ל ואסתר תבדל לחיים ארוכים"
+                            </h3>
+                        </div>
+
+                        <!-- Native Video Player -->
+                        <div class="flex-1 min-h-0 bg-black flex items-center justify-center relative">
+                            <video id="slide-video" class="w-full h-full object-contain" controls playsinline preload="metadata">
+                                <source src="./video_1.mp4" type="video/mp4">
+                                הדפדפן שלך אינו תומך בניגון סרטונים.
+                            </video>
+                        </div>
+
+                        <!-- Subtle footer bar -->
+                        <div class="bg-slate-950 px-4 py-2 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between shrink-0">
+                            <span>לחצו להפעלה עם שמע · 0:23</span>
+                            <span class="text-amber-400 font-bold">המשיכו לדפדף ←</span>
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 7: Closing Question & CTA (inspired by PDF closing slide) -->
+                    <div class="carousel-slide h-full relative bg-gradient-to-br from-slate-950 via-slate-900 to-red-950/60 text-white p-7 flex flex-col justify-between overflow-hidden" dir="rtl">
+                        <!-- Subtle glow circle -->
+                        <div class="pointer-events-none absolute -top-16 -left-16 w-56 h-56 rounded-full bg-amber-500/15 blur-3xl"></div>
+                        <div class="pointer-events-none absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-red-600/20 blur-3xl"></div>
+
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="bg-red-600 text-white font-black text-sm px-2.5 py-0.5 rounded font-rubik">ללא פילטר</span>
+                            <span class="text-[11px] font-bold text-amber-400">שאלת הסיום</span>
+                        </div>
+
+                        <div class="space-y-5 relative z-10 my-auto">
+                            <i class="fas fa-quote-right text-4xl text-amber-400/80 block"></i>
+                            <h2 class="font-rubik font-black text-[26px] sm:text-[28px] leading-snug">
+                                האם שקט פנימי וממלכתיות יכולים לרפא מדינה שעדיין נושאת את צלקות המלחמה?
+                            </h2>
+                            <div class="w-16 h-1 bg-amber-400 rounded-full"></div>
+                            <p class="text-sm text-slate-200 leading-relaxed">
+                                זהו לא רק סיפורו של ראש ממשלה ראשון בן עדות המזרח — אלא רגע של הוכחה שהדלת פתוחה באמת לכל ילד וילדה, מכל עיר ומכל רקע.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3 relative z-10">
+                            <a href="./gadi_eisenkot.html" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-lg active:scale-[0.98]">
+                                <span>לכתבה המגזינית המלאה באתר</span>
+                                <i class="fas fa-arrow-left text-xs"></i>
+                            </a>
+                            <div class="text-center text-[11px] text-slate-400">
+                                כתב: חי חיים פרץ · ספרו לנו בתגובות מה דעתכם
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 3. Instagram Action Bar + Carousel Dots -->
+            <div class="px-3.5 pt-3 pb-1.5 flex items-center justify-between relative">
+                <!-- Right icons (Like, Comment, Share) -->
+                <div class="flex items-center gap-4 text-[22px]">
+                    <button id="like-btn" onclick="toggleLike()" class="transition active:scale-75 hover:opacity-70" aria-label="לייק">
+                        <i id="like-icon" class="far fa-heart"></i>
+                    </button>
+                    <button onclick="focusComments()" class="transition active:scale-90 hover:opacity-70" aria-label="תגובות">
+                        <i class="far fa-comment"></i>
+                    </button>
+                    <button onclick="sharePost()" class="transition active:scale-90 hover:opacity-70" aria-label="שיתוף">
+                        <i class="far fa-paper-plane"></i>
+                    </button>
+                </div>
+
+                <!-- Centered Carousel Indicator Dots -->
+                <div id="carousel-dots" class="flex items-center gap-1.5 absolute left-1/2 -translate-x-1/2" dir="ltr">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Left icon (Bookmark) -->
+                <button id="save-btn" onclick="toggleSave()" class="text-[22px] transition active:scale-75 hover:opacity-70" aria-label="שמירה">
+                    <i id="save-icon" class="far fa-bookmark"></i>
+                </button>
+            </div>
+
+            <!-- 4. Likes & Caption -->
+            <div class="px-3.5 pb-3 space-y-1.5 text-[13.5px] leading-relaxed">
+                <div class="font-bold text-sm">
+                    <span id="likes-count">1,284</span> לייקים
+                </div>
+
+                <div>
+                    <span class="font-bold ml-1" dir="ltr">lelo.filter</span>
+                    <span id="caption-short">
+                        הוא נולד בטבריה למשפחה מרוקאית, גדל באילת, שירת 41 שנים במדים והגיע עד ללשכת הרמטכ"ל...
+                    </span>
+                    <button id="caption-more-btn" onclick="toggleCaption()" class="ig-muted font-medium hover:underline">עוד</button>
+                    <span id="caption-full" class="hidden">
+                        הוא נולד בטבריה למשפחה מרוקאית, גדל באילת, שירת 41 שנים במדים והגיע עד ללשכת הרמטכ"ל. בדצמבר 2023 איבד את בנו, רס"ר (במיל') גל מאיר איזנקוט ז"ל, בקרבות בעזה – וב־10 בדצמבר 2026 עלה לדוכן הכנסת כדי להשביע את הממשלה ה־38 ולהפוך לראש הממשלה ה־15 והראשון בן עדות המזרח.
+                        <br><br>
+                        "נהיה נאמנים לממלכה, לא למלך."
+                        <br><br>
+                        החליקו בין השקופיות כדי לעבור בתחנות המרכזיות של הדרך — כולל תיעוד רגע ההשבעה במליאה בשקופית 6.
+                        <br><br>
+                        לכתבה המגזינית המלאה של "ללא פילטר" — קישור בביו ובשקופית האחרונה.
+                        <br>
+                        מאת: חי חיים פרץ
+                        <br><br>
+                        <span class="text-sky-500">#ללאפילטר #גדיאיזנקוט #פוליטיקהישראלית #כתבהמגזינית #דעותופרשנויות #ישר #הממשלה38</span>
+                        <button onclick="toggleCaption()" class="ig-muted font-medium hover:underline mr-1">פחות</button>
+                    </span>
+                </div>
+
+                <!-- Expand Comments Link -->
+                <button onclick="toggleCommentsDrawer()" id="view-comments-btn" class="ig-muted text-xs block pt-0.5 hover:underline">
+                    הצגת כל <span id="comments-count">2</span> התגובות
+                </button>
+
+                <!-- Sample Comments Drawer -->
+                <div id="comments-drawer" class="hidden space-y-2 pt-1.5 border-t ig-border mt-2 text-xs">
+                    <div id="comments-list" class="space-y-2 max-h-40 overflow-y-auto no-scrollbar">
+                        <div>
+                            <span class="font-bold ml-1" dir="ltr">noam.levi</span>
+                            <span>כתבה חזקה ומרגשת, השקופית של רגע ההשבעה עשתה לי צמרמורת.</span>
+                        </div>
+                        <div>
+                            <span class="font-bold ml-1" dir="ltr">dana_m</span>
+                            <span>יפה לראות שמזכירים גם את הדרך מאילת ומגדוד 51 ולא רק את הפוליטיקה.</span>
+                        </div>
+                    </div>
+                    <form onsubmit="addComment(event)" class="flex items-center gap-2 pt-2 border-t ig-border">
+                        <input id="comment-input" type="text" placeholder="הוספת תגובה (דמה)..." class="flex-1 bg-transparent text-xs focus:outline-none py-1">
+                        <button type="submit" class="text-sky-500 hover:text-sky-600 font-bold text-xs px-1">פרסום</button>
+                    </form>
+                </div>
+
+                <div class="text-[10px] ig-muted uppercase tracking-wide pt-0.5">
+                    לפני שעתיים · תרגול דמוי אינסטגרם
+                </div>
+            </div>
+        </article>
+
+        <!-- Quick Slide Jump Strip (outside IG card so screenshots of the card stay 100% pure) -->
+        <div class="site-chrome mt-5 w-full max-w-[468px]">
+            <div class="flex items-center justify-between text-[11px] ig-muted mb-2 px-1">
+                <span>קפיצה מהירה לשקופיות</span>
+                <span>ניתן גם להחליק באצבע / חצים במקלדת</span>
+            </div>
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="quick-jump-strip">
+                <button onclick="goToSlide(0)" class="jump-pill shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-600 text-white transition">1. קאבר</button>
+                <button onclick="goToSlide(1)" class="jump-pill shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300 transition">2. אז והיום</button>
+                <button onclick="goToSlide(2)" class="jump-pill shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300 transition">3. מספרים</button>
+                <button onclick="goToSlide(3)" class="jump-pill shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300 transition">4. השכול</button>
+                <button onclick="goToSlide(4)" class="jump-pill shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300 transition">5. ציטוט</button>
+                <button onclick="goToSlide(5)" class="jump-pill shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300 transition">6. וידאו</button>
+                <button onclick="goToSlide(6)" class="jump-pill shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300 transition">7. סיום</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl border border-slate-700 hidden items-center gap-2 z-50">
+        <i class="fas fa-check-circle text-emerald-400"></i>
+        <span id="toast-text">הקישור הועתק!</span>
+    </div>
+
+    <script>
+        const TOTAL_SLIDES = 7;
+        let currentIndex = 0;
+        let liked = false;
+        let likesCount = 1284;
+        let saved = false;
+        let following = false;
+
+        const track = document.getElementById('carousel-track');
+        const viewport = document.getElementById('carousel-viewport');
+        const counter = document.getElementById('slide-counter');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const dotsContainer = document.getElementById('carousel-dots');
+        const slideVideo = document.getElementById('slide-video');
+
+        // Build dots
+        for (let i = 0; i < TOTAL_SLIDES; i++) {
+            const dot = document.createElement('button');
+            dot.setAttribute('aria-label', `שקופית ${i + 1}`);
+            dot.className = 'h-1.5 rounded-full transition-all duration-300';
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateUI() {
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            counter.textContent = `${currentIndex + 1}/${TOTAL_SLIDES}`;
+
+            // Arrows visibility (Instagram behavior)
+            btnPrev.classList.toggle('hidden', currentIndex === 0);
+            btnNext.classList.toggle('hidden', currentIndex === TOTAL_SLIDES - 1);
+
+            // Dots
+            Array.from(dotsContainer.children).forEach((dot, i) => {
+                if (i === currentIndex) {
+                    dot.className = 'h-1.5 w-4 rounded-full bg-sky-500 transition-all duration-300';
+                } else {
+                    dot.className = 'h-1.5 w-1.5 rounded-full bg-slate-400/70 transition-all duration-300';
+                }
+            });
+
+            // Quick jump pills
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            document.querySelectorAll('.jump-pill').forEach((pill, i) => {
+                if (i === currentIndex) {
+                    pill.className = 'jump-pill shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-600 text-white transition shadow-sm';
+                } else {
+                    pill.className = isDark
+                        ? 'jump-pill shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 transition'
+                        : 'jump-pill shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300 transition';
+                }
+            });
+
+            // Auto-pause video when leaving Slide 6 (index 5)
+            if (currentIndex !== 5 && slideVideo && !slideVideo.paused) {
+                slideVideo.pause();
+            }
+        }
+
+        function goToSlide(index) {
+            currentIndex = Math.max(0, Math.min(TOTAL_SLIDES - 1, index));
+            updateUI();
+        }
+
+        function nextSlide() {
+            if (currentIndex < TOTAL_SLIDES - 1) goToSlide(currentIndex + 1);
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) goToSlide(currentIndex - 1);
+        }
+
+        // Keyboard arrow navigation (ignore while typing a comment)
+        document.addEventListener('keydown', (e) => {
+            if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Pointer / Touch Swipe Support
+        let startX = 0;
+        let currentDeltaX = 0;
+        let isDragging = false;
+
+        viewport.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button, a, video, input')) return;
+            isDragging = true;
+            startX = e.clientX;
+            currentDeltaX = 0;
+            track.style.transition = 'none';
+        });
+
+        viewport.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            currentDeltaX = e.clientX - startX;
+            const width = viewport.offsetWidth || 1;
+            const percent = (currentDeltaX / width) * 100;
+            track.style.transform = `translateX(${-currentIndex * 100 + percent}%)`;
+        });
+
+        function finishDrag() {
+            if (!isDragging) return;
+            isDragging = false;
+            track.style.transition = 'transform 0.38s cubic-bezier(0.22, 1, 0.36, 1)';
+            const threshold = (viewport.offsetWidth || 400) * 0.16;
+            if (currentDeltaX < -threshold && currentIndex < TOTAL_SLIDES - 1) {
+                currentIndex++;
+            } else if (currentDeltaX > threshold && currentIndex > 0) {
+                currentIndex--;
+            }
+            currentDeltaX = 0;
+            updateUI();
+        }
+
+        viewport.addEventListener('pointerup', finishDrag);
+        viewport.addEventListener('pointercancel', finishDrag);
+        viewport.addEventListener('pointerleave', finishDrag);
+
+        // Double-click / Double-tap to Like with heart burst
+        let lastTap = 0;
+        viewport.addEventListener('touchend', (e) => {
+            if (e.target.closest('button, a, video')) return;
+            const now = Date.now();
+            if (now - lastTap < 280) {
+                triggerHeartBurst();
+                if (!liked) toggleLike();
+            }
+            lastTap = now;
+        });
+
+        viewport.addEventListener('dblclick', (e) => {
+            if (e.target.closest('button, a, video')) return;
+            triggerHeartBurst();
+            if (!liked) toggleLike();
+        });
+
+        function triggerHeartBurst() {
+            const burst = document.getElementById('heart-burst');
+            burst.classList.remove('heart-burst-anim');
+            void burst.offsetWidth;
+            burst.classList.add('heart-burst-anim');
+        }
+
+        // Likes, Save, Follow
+        function toggleLike() {
+            liked = !liked;
+            likesCount += liked ? 1 : -1;
+            const icon = document.getElementById('like-icon');
+            icon.className = liked ? 'fas fa-heart text-red-500' : 'far fa-heart';
+            document.getElementById('likes-count').textContent = likesCount.toLocaleString('en-US');
+        }
+
+        function toggleSave() {
+            saved = !saved;
+            const icon = document.getElementById('save-icon');
+            icon.className = saved ? 'fas fa-bookmark' : 'far fa-bookmark';
+            showToast(saved ? 'הפוסט נשמר לאוסף (דמה)' : 'הוסר מהשמורים');
+        }
+
+        function toggleFollow() {
+            following = !following;
+            const btn = document.getElementById('follow-btn');
+            btn.textContent = following ? 'במעקב' : 'מעקב';
+            btn.className = following
+                ? 'text-xs font-bold ig-muted transition'
+                : 'text-xs font-bold text-sky-500 hover:text-sky-600 transition';
+        }
+
+        // Caption Expand
+        function toggleCaption() {
+            const shortCap = document.getElementById('caption-short');
+            const moreBtn = document.getElementById('caption-more-btn');
+            const fullCap = document.getElementById('caption-full');
+            const isExpanded = !fullCap.classList.contains('hidden');
+            shortCap.classList.toggle('hidden', !isExpanded);
+            moreBtn.classList.toggle('hidden', !isExpanded);
+            fullCap.classList.toggle('hidden', isExpanded);
+        }
+
+        // Comments
+        function toggleCommentsDrawer() {
+            document.getElementById('comments-drawer').classList.toggle('hidden');
+        }
+
+        function focusComments() {
+            const drawer = document.getElementById('comments-drawer');
+            drawer.classList.remove('hidden');
+            setTimeout(() => document.getElementById('comment-input').focus(), 50);
+        }
+
+        function addComment(e) {
+            e.preventDefault();
+            const input = document.getElementById('comment-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const item = document.createElement('div');
+            const author = document.createElement('span');
+            author.className = 'font-bold ml-1';
+            author.dir = 'ltr';
+            author.textContent = 'you';
+            const body = document.createElement('span');
+            body.textContent = text;
+            item.appendChild(author);
+            item.appendChild(body);
+
+            document.getElementById('comments-list').appendChild(item);
+            const countEl = document.getElementById('comments-count');
+            countEl.textContent = String(parseInt(countEl.textContent, 10) + 1);
+            input.value = '';
+            showToast('התגובה נוספה לתצוגה!');
+        }
+
+        // Theme & Clean Mode
+        function toggleTheme() {
+            const body = document.body;
+            const next = body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', next);
+            const btn = document.getElementById('theme-toggle-btn');
+            btn.innerHTML = next === 'dark'
+                ? '<i class="fas fa-sun text-amber-400"></i> <span>מצב בהיר</span>'
+                : '<i class="fas fa-moon text-amber-400"></i> <span>מצב כהה</span>';
+            updateUI();
+        }
+
+        function toggleCleanMode() {
+            document.body.classList.toggle('clean-mode');
+        }
+
+        function sharePost() {
+            const url = window.location.href;
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(url).then(() => showToast('קישור לפוסט הועתק ללוח!'));
+            } else {
+                showToast('קישור לפוסט הועתק ללוח!');
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2400);
+        }
+
+        // Init
+        updateUI();
+    </script>
+</body>
+</html>
